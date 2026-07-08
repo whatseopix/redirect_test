@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>페이지 이동 중</title>
+    <script>
+        // URL에서 target 파라미터 값을 추출 (예: ?target=1234 에서 1234 추출)
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetId = urlParams.get('target');
+
+        // 리다이렉트 매핑 데이터
+        const redirectMap = {
+            "1234": "https://lottemartzetta.com/products/OS8801056229498/details",
+            "5678": "https://lottemartzetta.com/products/OS8801094985233/details"
+        };
+
+        // 매핑된 주소가 존재하면 즉시 해당 상품 페이지로 이동
+        if (targetId && redirectMap[targetId]) {
+            window.location.href = redirectMap[targetId];
+        } else {
+            // 비정상적인 접근이거나 target 값이 없으면 메인 홈으로 돌려보냄
+            alert("유효하지 않은 접근입니다. 메인 페이지로 이동합니다.");
+            window.location.href = "./index.html";
+        }
+    </script>
+</head>
+<body>
+    <div style="text-align: center; margin-top: 20%; font-family: sans-serif;">
+        <h3 style="color: #333;">안전한 페이지로 이동 중입니다...</h3>
+        <p style="font-size: 14px; color: #888;">잠시만 기다려주세요. 자동으로 이동하지 않으면 <a href="./index.html">여기</a>를 클릭하세요.</p>
+    </div>
+</body>
+</html>
