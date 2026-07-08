@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        // 주소창에서 맨 뒤의 경로(1234 또는 5678) 추출
+        const pathSegments = window.location.pathname.split('/');
+        const id = pathSegments[pathSegments.length - 1] || pathSegments[pathSegments.length - 2];
+
+        const redirectMap = {
+            "1234": "https://lottemartzetta.com/products/OS8801056229498/details",
+            "5678": "https://lottemartzetta.com/products/OS8801094985233/details"
+        };
+
+        if (redirectMap[id]) {
+            window.location.href = redirectMap[id];
+        } else {
+            // 매핑이 없는 엉뚱한 주소면 메인 페이지로 튕기기
+            window.location.href = "https://whatseopix.github.io/redirect_test/";
+        }
+    </script>
+</head>
+<body>
+    <p>이동 중...</p>
+</body>
+</html>
