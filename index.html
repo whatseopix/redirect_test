@@ -10,29 +10,6 @@
         a { color: #0066cc; text-decoration: none; font-weight: bold; }
         a:hover { text-decoration: underline; }
     </style>
-    <script>
-        // URL에서 파라미터 값을 읽어오는 함수 (예: ?id=1234 에서 1234 추출)
-        const urlParams = new URLSearchParams(window.location.search);
-        const id = urlParams.get('id');
-
-        // 매핑 테이블 구성
-        const redirectMap = {
-            "1234": {
-                name: "칠성사이다",
-                url: "https://lottemartzetta.com/products/OS8801056229498/details"
-            },
-            "5678": {
-                name: "씨그램 라임",
-                url: "https://lottemartzetta.com/products/OS8801094985233/details"
-            }
-        };
-
-        // 만약 id 파라미터가 있고, 매핑 데이터가 존재하면 즉시 리다이렉트
-        if (id && redirectMap[id]) {
-            document.title = redirectMap[id].name + " 이동 중...";
-            window.location.href = redirectMap[id].url;
-        }
-    </script>
 </head>
 <body>
 
@@ -41,12 +18,12 @@
     
     <div class="link-box">
         <p>🥤 <strong>칠성사이다 테스트 링크:</strong><br>
-        <a href="./?id=1234">https://whatseopix.github.io/redirect_test/?id=1234</a></p>
+        <a href="./1234">https://whatseopix.github.io/redirect_test/1234</a></p>
     </div>
 
     <div class="link-box">
         <p>🟢 <strong>씨그램 라임 테스트 링크:</strong><br>
-        <a href="./?id=5678">https://whatseopix.github.io/redirect_test/?id=5678</a></p>
+        <a href="./5678">https://whatseopix.github.io/redirect_test/5678</a></p>
     </div>
 
 </body>

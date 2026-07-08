@@ -2,25 +2,30 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <title>페이지 이동 중</title>
     <script>
-        // 주소창에서 맨 뒤의 경로(1234 또는 5678) 추출
-        const pathSegments = window.location.pathname.split('/');
-        const id = pathSegments[pathSegments.length - 1] || pathSegments[pathSegments.length - 2];
+        // 주소창의 전체 경로 중 맨 마지막 세그먼트(숫자)를 추출합니다.
+        const pathSegments = window.location.pathname.split('/').filter(Boolean);
+        const lastSegment = pathSegments[pathSegments.length - 1];
 
+        // 리다이렉트 매핑 테이블
         const redirectMap = {
             "1234": "https://lottemartzetta.com/products/OS8801056229498/details",
             "5678": "https://lottemartzetta.com/products/OS8801094985233/details"
         };
 
-        if (redirectMap[id]) {
-            window.location.href = redirectMap[id];
+        // 추출한 숫자가 매핑 테이블에 존재하면 해당 URL로 즉시 리다이렉트
+        if (redirectMap[lastSegment]) {
+            window.location.href = redirectMap[lastSegment];
         } else {
-            // 매핑이 없는 엉뚱한 주소면 메인 페이지로 튕기기
+            // 잘못된 숫자가 들어오면 메인 페이지로 복귀
             window.location.href = "https://whatseopix.github.io/redirect_test/";
         }
     </script>
 </head>
 <body>
-    <p>이동 중...</p>
+    <div style="text-align: center; margin-top: 20%; font-family: sans-serif;">
+        <p>해당 상품 페이지로 이동 중입니다...</p>
+    </div>
 </body>
 </html>
